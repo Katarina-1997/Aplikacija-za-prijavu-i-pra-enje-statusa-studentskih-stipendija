@@ -1,0 +1,79 @@
+<div class="prijava-container">
+  <h2>Prijava za stipendiju</h2>
+
+  <form (ngSubmit)="posaljiPrijavu()" class="prijava-form">
+
+    <fieldset>
+      <legend>Lični podaci</legend>
+
+      <label for="ime">Ime</label>
+      <input id="ime" type="text" [(ngModel)]="prijava.ime" name="ime" required>
+
+      <label for="prezime">Prezime</label>
+      <input id="prezime" type="text" [(ngModel)]="prijava.prezime" name="prezime" required>
+
+      <label for="jmbg">JMBG</label>
+      <input id="jmbg" type="text" [(ngModel)]="prijava.jmbg" name="jmbg" maxlength="13" minlength="13" required>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" [(ngModel)]="prijava.email" name="email" required>
+
+      <label for="telefon">Telefon</label>
+      <input id="telefon" type="text" [(ngModel)]="prijava.telefon" name="telefon" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Podaci o studiranju</legend>
+
+      <label for="fakultet">Fakultet</label>
+      <input id="fakultet" type="text" [(ngModel)]="prijava.fakultet" name="fakultet" required>
+
+      <label for="vrstaStudija">Vrsta studija</label>
+      <select id="vrstaStudija" [(ngModel)]="prijava.vrstaStudija" name="vrstaStudija" required>
+        <option value="">Izaberi</option>
+        <option value="OSNOVNE">Osnovne</option>
+        <option value="MASTER">Master</option>
+        <option value="DOKTORSKE">Doktorske</option>
+      </select>
+
+      <label for="godina">Godina studija</label>
+      <input id="godina" type="number" [(ngModel)]="prijava.godinaStudija" name="godinaStudija" required>
+
+      <label for="prosek">Prosek</label>
+      <input id="prosek" type="number" step="0.01" [(ngModel)]="prijava.prosek" name="prosek" required>
+
+      <label for="statusStudenta">Status studenta</label>
+      <select id="statusStudenta" [(ngModel)]="prijava.statusStudenta" name="statusStudenta" required>
+        <option value="">Izaberi</option>
+        <option value="REDOVAN">Redovan</option>
+        <option value="VANREDAN">Vanredan</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Akademski status</legend>
+
+      <label>
+        <input type="checkbox" [(ngModel)]="prijava.prviPutUpisanaGodina" name="prviPutUpisanaGodina">
+        Prvi put upisana godina
+      </label>
+
+      <label>
+        <input type="checkbox" [(ngModel)]="prijava.sviPolozeniIspiti" name="sviPolozeniIspiti">
+        Svi položeni ispiti
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Finansijski podaci</legend>
+
+      <label for="prihod">Prihod porodice</label>
+      <input id="prihod" type="number" [(ngModel)]="prijava.prihodPorodice" name="prihodPorodice">
+
+      <label for="clanovi">Broj članova domaćinstva</label>
+      <input id="clanovi" type="number" [(ngModel)]="prijava.brojClanovaDomacinstva" name="brojClanovaDomacinstva">
+    </fieldset>
+
+    <button type="submit" class="submit-btn">Pošalji prijavu</button>
+  </form>
+</div>

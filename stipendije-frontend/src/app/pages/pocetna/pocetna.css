@@ -1,0 +1,237 @@
+/* ====================== */
+/* Glavni container       */
+/* ====================== */
+.home-container {
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: Arial, sans-serif;
+  background-color: #f5f6fa;
+  padding: 80px 20px 40px;
+}
+
+.title {
+  font-size: 34px;
+  margin-bottom: 6px;
+  color: #2c3e50;
+  text-align: center;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 24px;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ====================== */
+/* Kartice grid           */
+/* ====================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 860px;
+  width: 100%;
+}
+
+.card-admin-centered {
+  grid-column: 1 / -1;
+  max-width: 420px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ====================== */
+/* Kartica                */
+/* ====================== */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 170px;
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  border-color: #1a3a6b;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  background: #1a3a6b;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.card h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0 0 6px;
+}
+
+.card p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a3a6b;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 12px;
+  margin-top: 16px;
+}
+
+.card-footer svg {
+  width: 13px;
+  height: 13px;
+  stroke: #1a3a6b;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* ====================== */
+/* Modal overlay          */
+/* ====================== */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* ====================== */
+/* Modal (svi modali)     */
+/* ====================== */
+.modal {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 380px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-large { width: 560px; }
+
+.modal h3 { margin: 0; color: #1a3a6b; font-size: 1.4rem; }
+.modal p { margin: 0; color: #666; font-size: 0.9rem; }
+
+.modal label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+  margin-top: 4px;
+}
+
+.modal input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal input:focus { border-color: #1a3a6b; }
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.greska-lozinka { color: #e74c3c; font-size: 0.85rem; margin: 0; }
+
+.greska-modal {
+  background: #fcebeb;
+  color: #c0392b;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  border-left: 3px solid #e74c3c;
+}
+
+.uspeh-modal {
+  background: #e1f5ee;
+  color: #085041;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  border-left: 3px solid #06d6a0;
+}
+
+.modal-buttons { display: flex; gap: 10px; margin-top: 4px; }
+
+.btn-potvrdi {
+  flex: 2; padding: 11px;
+  background: #1a3a6b; color: #fff;
+  border: none; border-radius: 8px;
+  cursor: pointer; font-size: 14px;
+  font-weight: 600; transition: background 0.2s;
+}
+.btn-potvrdi:hover { background: #122a50; }
+
+.btn-otkazi {
+  flex: 1; padding: 11px;
+  background: #ecf0f1; color: #555;
+  border: none; border-radius: 8px;
+  cursor: pointer; font-size: 14px;
+  transition: background 0.2s;
+}
+.btn-otkazi:hover { background: #dde1e2; }
+
+.modal-link { text-align: center; font-size: 13px; color: #666; margin: 0; }
+.modal-link span { color: #1a3a6b; font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+/* ====================== */
+/* Responsive             */
+/* ====================== */
+@media (max-width: 600px) {
+  .cards { grid-template-columns: 1fr; }
+  .card-admin-centered { max-width: 100%; }
+}

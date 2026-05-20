@@ -1,0 +1,191 @@
+<div class="home-container">
+
+  <h1 class="title">Studentske stipendije</h1>
+  <p class="subtitle">Izaberite način pristupa sistemu</p>
+
+  <!-- Nije ulogovan -->
+  <div class="cards" *ngIf="!ulogovan">
+
+    <!-- Registracija -->
+    <div class="card" (click)="otvoriRegistraciju()">
+      <div class="card-top">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        </div>
+        <div>
+          <h2>Registracija</h2>
+          <p>Kreirajte nalog kako biste mogli da podnesete prijavu za stipendiju.</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Registrujte se</span>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </div>
+
+    <!-- Prijava -->
+    <div class="card" (click)="otvoriLogin()">
+      <div class="card-top">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        </div>
+        <div>
+          <h2>Prijava</h2>
+          <p>Prijavite se na portal kako biste pristupili vašim uslugama.</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Prijavite se</span>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </div>
+
+    <!-- Admin centriran -->
+    <div class="card card-admin-centered" (click)="izaberiAdmin()">
+      <div class="card-top">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <h2>Admin panel</h2>
+          <p>Pregled i upravljanje svim prijavama studenata u sistemu.</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Pristupi panelu</span>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Ulogovan -->
+  <div class="cards" *ngIf="ulogovan">
+
+    <!-- Prijava za stipendiju -->
+    <div class="card" (click)="izaberiPrijavu()">
+      <div class="card-top">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <h2>Prijava za stipendiju</h2>
+          <p>Popunite formular i podnesite prijavu za studentsku stipendiju.</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Podnesi prijavu</span>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </div>
+
+    <!-- Provera statusa -->
+    <div class="card" (click)="izaberiStatus()">
+      <div class="card-top">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div>
+          <h2>Provera statusa</h2>
+          <p>Proverite status vaše prijave unosom JMBG broja.</p>
+        </div>
+      </div>
+      <div class="card-footer">
+        <span>Proveri status</span>
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Modal za Login -->
+<div class="modal-overlay" *ngIf="prikaziLogin" (click)="zatvoriLogin()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h3>Prijava</h3>
+    <p>Unesite vaše kredencijale</p>
+
+    <label>Email</label>
+    <input type="email" [(ngModel)]="loginEmail" placeholder="email@example.com" name="loginEmail">
+
+    <label>Lozinka</label>
+    <input type="password" [(ngModel)]="loginLozinka" placeholder="Lozinka"
+           name="loginLozinka" (keyup.enter)="login()">
+
+    <div class="greska-modal" *ngIf="loginGreska">{{ loginGreska }}</div>
+
+    <div class="modal-buttons">
+      <button class="btn-otkazi" (click)="zatvoriLogin()">Otkaži</button>
+      <button class="btn-potvrdi" (click)="login()">Prijavi se</button>
+    </div>
+
+    <p class="modal-link">Nemate nalog?
+      <span (click)="zatvoriLogin(); otvoriRegistraciju()">Registrujte se</span>
+    </p>
+  </div>
+</div>
+
+<!-- Modal za Registraciju -->
+<div class="modal-overlay" *ngIf="prikaziRegistraciju" (click)="zatvoriRegistraciju()">
+  <form class="modal modal-large" (click)="$event.stopPropagation()" (ngSubmit)="registruj()">
+    <h3>Registracija</h3>
+    <p>Kreirajte nalog za pristup portalu</p>
+
+    <div class="modal-grid">
+      <div>
+        <label>Ime</label>
+        <input type="text" [(ngModel)]="regStudenta.ime" placeholder="Ime" name="regIme">
+      </div>
+      <div>
+        <label>Prezime</label>
+        <input type="text" [(ngModel)]="regStudenta.prezime" placeholder="Prezime" name="regPrezime">
+      </div>
+      <div>
+        <label>JMBG</label>
+        <input type="text" [(ngModel)]="regStudenta.jmbg" placeholder="1234567890123"
+               maxlength="13" name="regJmbg">
+      </div>
+      <div>
+        <label>Email</label>
+        <input type="email" [(ngModel)]="regStudenta.email" placeholder="email@example.com" name="regEmail">
+      </div>
+      <div>
+        <label>Lozinka</label>
+        <input type="password" [(ngModel)]="regStudenta.lozinka" placeholder="Min. 6 karaktera" name="regLozinka">
+      </div>
+      <div>
+        <label>Potvrda lozinke</label>
+        <input type="password" [(ngModel)]="regStudenta.potvrda" placeholder="Ponovite lozinku"
+               name="regPotvrda" (keyup.enter)="registruj()">
+      </div>
+    </div>
+
+    <div class="greska-modal" *ngIf="regGreska">{{ regGreska }}</div>
+    <div class="uspeh-modal" *ngIf="regUspeh">{{ regUspeh }}</div>
+
+    <div class="modal-buttons">
+      <button class="btn-otkazi" (click)="zatvoriRegistraciju()">Otkaži</button>
+      <button type="submit" class="btn-potvrdi">Registruj se</button>
+    </div>
+
+    <p class="modal-link">Već imate nalog?
+      <span (click)="zatvoriRegistraciju(); otvoriLogin()">Prijavite se</span>
+    </p>
+  </form>
+</div>
+
+<!-- Modal za admin lozinku -->
+<div class="modal-overlay" *ngIf="prikaziModal" (click)="zatvoriModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h3>Admin pristup</h3>
+    <p>Unesite lozinku za pristup admin panelu</p>
+    <input type="password" [(ngModel)]="lozinka" placeholder="Lozinka"
+           name="lozinka" (keyup.enter)="potvrdiLozinku()">
+    <p class="greska-lozinka" *ngIf="greskaLozinka">{{ greskaLozinka }}</p>
+    <div class="modal-buttons">
+      <button class="btn-potvrdi" (click)="potvrdiLozinku()">Potvrdi</button>
+      <button class="btn-otkazi" (click)="zatvoriModal()">Otkaži</button>
+    </div>
+  </div>
+</div>

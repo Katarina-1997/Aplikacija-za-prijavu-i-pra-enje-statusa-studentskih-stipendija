@@ -1,0 +1,53 @@
+<!-- Header -->
+<header class="app-header">
+  <div class="header-inner">
+
+    <!-- Logo -->
+    <div class="header-logo" (click)="idNaPocetnu()">
+      <span class="header-grb">🏛️</span>
+      <div class="header-text">
+        <span class="header-naziv">Republika Srbija</span>
+        <span class="header-portal">Portal studentskih stipendija</span>
+      </div>
+    </div>
+
+    <!-- Prikazuje se samo kada je student ulogovan -->
+    <div class="nalog-meni" *ngIf="ulogovan">
+      <button class="nalog-btn" (click)="toggleMeni()">
+        <svg class="nalog-ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+          <line x1="16" y1="11" x2="22" y2="11"/>
+          <line x1="16" y1="15" x2="22" y2="15"/>
+        </svg>
+        <span class="nalog-tekst">{{ trenutniStudent?.ime }}</span>
+        <span class="nalog-strelica">▾</span>
+      </button>
+
+      <div class="dropdown" *ngIf="prikaziMeni">
+        <div class="dropdown-info">
+          <strong>{{ trenutniStudent?.ime }} {{ trenutniStudent?.prezime }}</strong>
+          <small>{{ trenutniStudent?.email }}</small>
+        </div>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-item odjava" (click)="odjava()">
+          <span>🚪</span> Odjava
+        </div>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- Sadrzaj stranice -->
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="app-footer">
+  <div class="footer-inner">
+    <p>© 2026 Republika Srbija — Ministarstvo prosvete</p>
+    <p>Sva prava zadržana</p>
+  </div>
+</footer>

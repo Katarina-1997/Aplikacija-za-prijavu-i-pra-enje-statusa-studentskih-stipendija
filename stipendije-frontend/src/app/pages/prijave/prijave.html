@@ -1,0 +1,97 @@
+<div class="prijave-card">
+  <h2>Pregled prijava</h2>
+
+  <div class="filter-bar">
+    <input type="text" [(ngModel)]="filterPrezime" placeholder="Prezime" name="filterPrezime">
+    <input type="text" [(ngModel)]="filterFakultet" placeholder="Fakultet" name="filterFakultet">
+    <select [(ngModel)]="filterStatus" name="filterStatus">
+      <option value="">Svi statusi</option>
+      <option value="PRIHVACENA">Prihvaćena</option>
+      <option value="ODBIJENA">Odbijena</option>
+    </select>
+    <button (click)="pretrazi()">Pretraži</button>
+    <button (click)="resetFilter()">Resetuj</button>
+  </div>
+
+  <div class="kartice-lista">
+    <div class="student-kartica" *ngFor="let p of prijave">
+
+      <!-- Header kartice -->
+      <div class="kartica-header">
+        <div class="kartica-info">
+          <div class="avatar">{{ p.ime[0] }}{{ p.prezime[0] }}</div>
+          <div>
+            <p class="student-ime">{{ p.ime }} {{ p.prezime }}</p>
+            <p class="student-jmbg">JMBG: {{ p.jmbg }}</p>
+          </div>
+        </div>
+        <span class="status-badge" [ngClass]="{
+          'badge-prihvacena': p.status === 'PRIHVACENA',
+          'badge-odbijena': p.status === 'ODBIJENA'
+        }">{{ p.status }}</span>
+      </div>
+
+      <!-- Grid podataka -->
+      <div class="kartica-grid">
+        <div class="polje">
+          <label>Email</label>
+          <span>{{ p.email }}</span>
+        </div>
+        <div class="polje">
+          <label>Telefon</label>
+          <span>{{ p.telefon }}</span>
+        </div>
+        <div class="polje">
+          <label>Datum prijave</label>
+          <span>{{ p.datumPrijave }}</span>
+        </div>
+        <div class="polje">
+          <label>Fakultet</label>
+          <span>{{ p.fakultet }}</span>
+        </div>
+        <div class="polje">
+          <label>Vrsta studija</label>
+          <span>{{ p.vrstaStudija }}</span>
+        </div>
+        <div class="polje">
+          <label>Godina studija</label>
+          <span>{{ p.godinaStudija }}</span>
+        </div>
+        <div class="polje">
+          <label>Prosek</label>
+          <span>{{ p.prosek }}</span>
+        </div>
+        <div class="polje">
+          <label>Status studenta</label>
+          <span>{{ p.statusStudenta }}</span>
+        </div>
+        <div class="polje">
+          <label>Prihod porodice</label>
+          <span>{{ p.prihodPorodice }} RSD</span>
+        </div>
+        <div class="polje">
+          <label>Broj članova</label>
+          <span>{{ p.brojClanovaDomacinstva }}</span>
+        </div>
+        <div class="polje">
+          <label>Prvi put upisana</label>
+          <span>{{ p.prviPutUpisanaGodina ? 'Da' : 'Ne' }}</span>
+        </div>
+        <div class="polje">
+          <label>Svi ispiti položeni</label>
+          <span>{{ p.sviPolozeniIspiti ? 'Da' : 'Ne' }}</span>
+        </div>
+      </div>
+
+      <!-- Footer sa dugmadima -->
+      <div class="kartica-footer">
+        <button class="btn-prihvati" (click)="promeniStatus(p, 'PRIHVACENA')">Prihvati</button>
+        <button class="btn-odbij" (click)="promeniStatus(p, 'ODBIJENA')">Odbij</button>
+        <button class="btn-obrisi" (click)="obrisiPrijavu(p)">Obriši</button>
+      </div>
+
+    </div>
+
+    <p class="nema-prijava" *ngIf="prijave.length === 0">Nema prijava za prikaz.</p>
+  </div>
+</div>

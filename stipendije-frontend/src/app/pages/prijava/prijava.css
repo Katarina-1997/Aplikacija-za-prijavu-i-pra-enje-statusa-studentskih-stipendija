@@ -1,0 +1,82 @@
+.prijava-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  border-radius: 10px;
+  background-color: #f7f8fa;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+.prijava-container h2 {
+  text-align: center;
+  color: #1a3a6b;
+  margin-bottom: 25px;
+}
+
+/* Forma */
+.prijava-form fieldset {
+  border: 1px solid #d0d0d0;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.prijava-form legend {
+  font-weight: bold;
+  padding: 0 10px;
+  color: #1a3a6b;
+}
+
+.prijava-form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 500;
+  color: #333;
+}
+
+.prijava-form input,
+.prijava-form select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.prijava-form input[type="checkbox"] {
+  width: auto;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* Dugme */
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background-color: #1a3a6b;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #122a50;
+}
+
+/* Fokus na input */
+.prijava-form input:focus,
+.prijava-form select:focus {
+  outline: none;
+  border-color: #1a3a6b;
+  box-shadow: 0 0 5px rgba(26,58,107,0.4);
+}

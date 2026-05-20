@@ -1,0 +1,270 @@
+/* ====================== */
+/* Glavni container       */
+/* ====================== */
+.prijave-card {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+}
+
+.prijave-card h2 {
+  color: #1a3a6b;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* ====================== */
+/* Filter bar             */
+/* ====================== */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-bar input,
+.filter-bar select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.filter-bar input:focus,
+.filter-bar select:focus {
+  border-color: #1a3a6b;
+}
+
+.filter-bar button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.filter-bar button:first-of-type {
+  background-color: #1a3a6b;
+  color: #fff;
+}
+
+.filter-bar button:first-of-type:hover {
+  background-color: #122a50;
+}
+
+.filter-bar button:last-of-type {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.filter-bar button:last-of-type:hover {
+  background-color: #c8c8c8;
+}
+
+/* ====================== */
+/* Kartice lista          */
+/* ====================== */
+.kartice-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ====================== */
+/* Student kartica        */
+/* ====================== */
+.student-kartica {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: box-shadow 0.2s;
+}
+
+.student-kartica:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+/* Header kartice */
+.kartica-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.kartica-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: #dce8f8;
+  color: #1a3a6b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.student-ime {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.student-jmbg {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #888;
+}
+
+/* Status badge */
+.status-badge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-prihvacena {
+  background-color: #e1f5ee;
+  color: #085041;
+}
+
+.badge-odbijena {
+  background-color: #fcebeb;
+  color: #791f1f;
+}
+
+/* Grid podataka */
+.kartica-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.polje label {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.polje span {
+  font-size: 13px;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* Footer dugmad */
+.kartica-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.btn-prihvati {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #dce8f8;
+  color: #1a3a6b;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-prihvati:hover {
+  background-color: #1a3a6b;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-odbij {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #fde8d8;
+  color: #c0622a;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-odbij:hover {
+  background-color: #f4a261;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn-obrisi {
+  padding: 7px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #fde0e2;
+  color: #c02a33;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-obrisi:hover {
+  background-color: #e63946;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Prazna lista */
+.nema-prijava {
+  text-align: center;
+  color: #888;
+  font-size: 15px;
+  padding: 40px 0;
+}
+
+/* ====================== */
+/* Responsive             */
+/* ====================== */
+@media (max-width: 900px) {
+  .kartica-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .kartica-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kartica-footer {
+    flex-direction: column;
+  }
+}

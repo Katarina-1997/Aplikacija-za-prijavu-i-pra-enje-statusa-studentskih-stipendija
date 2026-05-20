@@ -1,0 +1,35 @@
+<div class="status-card">
+  <h2>Provera statusa prijave</h2>
+
+  <form (ngSubmit)="proveriStatus()">
+    <label>JMBG</label>
+    <input type="text" [(ngModel)]="jmbg" name="jmbg" placeholder="Unesite JMBG (13 cifara)" maxlength="13" required>
+    <button type="submit">Proveri</button>
+  </form>
+
+  <!-- Loader -->
+  <div *ngIf="loading" class="loader">Učitavanje...</div>
+
+  <!-- Greška -->
+  <div *ngIf="greska" class="greska">{{ greska }}</div>
+
+  <!-- Prikaz statusa prijave -->
+  <div *ngIf="prijava" class="status-info">
+    <h3>Podaci o prijavi:</h3>
+    <p><strong>Ime:</strong> {{ prijava.ime }}</p>
+    <p><strong>Prezime:</strong> {{ prijava.prezime }}</p>
+    <p><strong>Fakultet:</strong> {{ prijava.fakultet }}</p>
+    <p><strong>Vrsta studija:</strong> {{ prijava.vrstaStudija }}</p>
+    <p><strong>Godina studija:</strong> {{ prijava.godinaStudija }}</p>
+    <p><strong>Prosek:</strong> {{ prijava.prosek }}</p>
+    <p><strong>Datum prijave:</strong> {{ prijava.datumPrijave }}</p>
+    <p><strong>Status prijave:</strong>
+      <span [ngClass]="{
+        'status-prihvacena': prijava.status === 'PRIHVACENA',
+        'status-odbijena': prijava.status === 'ODBIJENA',
+        'status-podneta': prijava.status === 'PODNETA',
+        'status-u-obradi': prijava.status === 'U_OBRADI'
+      }">{{ prijava.status }}</span>
+    </p>
+  </div>
+</div>
