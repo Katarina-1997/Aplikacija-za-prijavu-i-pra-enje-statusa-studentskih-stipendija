@@ -72,7 +72,7 @@ export class PocetnaComponent {
       }
     });
   }
-
+  
   // ====================== //
   // Registracija           //
   // ====================== //
@@ -92,6 +92,12 @@ export class PocetnaComponent {
   registruj() {
     this.regGreska = '';
     this.regUspeh = '';
+
+    if (this.regStudenta.jmbg.length !== 13) {
+    this.regGreska = 'JMBG mora imati tačno 13 cifara!';
+    this.cdr.detectChanges();
+    return;
+    }
 
     if (this.regStudenta.lozinka !== this.regStudenta.potvrda) {
       this.regGreska = 'Lozinke se ne poklapaju!';
